@@ -1,0 +1,1820 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Supply Chain Operations — Samenvatting + Quiz</title>
+  <style>
+    :root{
+      --bg:#070b14;
+      --panel:#0d1527;
+      --card:#0f1c33;
+      --card2:#0d1a30;
+      --text:#eaf1ff;
+      --muted:#a7b7d6;
+      --muted2:#8ea3c8;
+      --border:rgba(255,255,255,.08);
+      --accent:#6aa7ff;
+      --accent2:#7cf0c6;
+      --warn:#ffc94d;
+      --bad:#ff6a6a;
+      --good:#7cf0c6;
+      --shadow: 0 16px 45px rgba(0,0,0,.45);
+      --r:18px;
+      --r2:14px;
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:
+        radial-gradient(1200px 900px at 10% -20%, rgba(106,167,255,.25), transparent 55%),
+        radial-gradient(900px 700px at 110% 10%, rgba(124,240,198,.18), transparent 50%),
+        var(--bg);
+      color:var(--text);
+    }
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .app{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      min-height:100vh;
+    }
+    .sidebar{
+      position:sticky; top:0; height:100vh;
+      padding:20px 16px;
+      border-right:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(13,21,39,.95), rgba(13,21,39,.78));
+      backdrop-filter: blur(10px);
+      overflow:auto;
+    }
+    .brand{
+      display:flex; gap:12px; align-items:center;
+      padding:14px 14px;
+      border:1px solid var(--border);
+      border-radius: var(--r);
+      background: rgba(15,28,51,.55);
+      box-shadow: var(--shadow);
+    }
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 14px 30px rgba(106,167,255,.25);
+      flex:0 0 auto;
+    }
+    .brand h1{margin:0;font-size:15px;line-height:1.2}
+    .brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
+    .search{
+      margin:14px 2px 10px;
+      display:flex; gap:10px;
+    }
+    .search input{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      background: rgba(15,28,51,.45);
+      color: var(--text);
+      outline:none;
+    }
+    .search input::placeholder{color: rgba(167,183,214,.75)}
+    .nav{
+      display:flex; flex-direction:column; gap:8px;
+      margin-top:6px;
+    }
+    .nav button{
+      text-align:left;
+      border:1px solid var(--border);
+      background: rgba(15,28,51,.35);
+      color:var(--text);
+      padding:12px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      transition:.15s ease;
+    }
+    .nav button:hover{transform: translateY(-1px); background: rgba(15,28,51,.55)}
+    .nav button.active{
+      border-color: rgba(106,167,255,.55);
+      background: rgba(106,167,255,.16);
+    }
+    .nav small{display:block; color:var(--muted); margin-top:4px}
+    .sidebar .hint{
+      margin-top:14px;
+      padding:12px 12px;
+      border-radius: var(--r2);
+      border:1px dashed rgba(124,240,198,.35);
+      background: rgba(124,240,198,.08);
+      color: rgba(231,239,255,.92);
+      font-size:12px;
+      line-height:1.35;
+    }
+
+    .main{ padding:22px 16px 60px; }
+    .wrap{ max-width: var(--max); margin:0 auto; }
+    .topbar{
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      margin-bottom:14px;
+      align-items:flex-start;
+    }
+    .title h2{margin:0;font-size:26px}
+    .title p{margin:6px 0 0;color:var(--muted);max-width:70ch}
+    .chiprow{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+    .chip{
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(15,28,51,.35);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    .card{
+      border:1px solid var(--border);
+      background: rgba(15,28,51,.52);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    details{padding:14px 16px;border-top:1px solid var(--border)}
+    details:first-child{border-top:none}
+    summary{
+      list-style:none;
+      cursor:pointer;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      user-select:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    .s-left{display:flex;flex-direction:column;gap:4px}
+    .s-title{font-size:15px;font-weight:700}
+    .s-sub{font-size:12px;color:var(--muted)}
+    .arrow{
+      width:30px;height:30px;border-radius:12px;
+      border:1px solid var(--border);
+      display:grid;place-items:center;
+      color:var(--muted);
+      flex:0 0 auto;
+      transition:.15s ease;
+    }
+    details[open] .arrow{transform:rotate(90deg);color:var(--text);border-color:rgba(124,240,198,.35)}
+    .content{
+      margin-top:12px;
+      line-height:1.55;
+      font-size:14px;
+      color: rgba(234,241,255,.93);
+    }
+    .content h3{margin:14px 0 8px;font-size:14px}
+    .content ul{margin:8px 0 0 18px}
+    .content li{margin:6px 0}
+    .callout{
+      margin-top:12px;
+      padding:12px 12px;
+      border-radius: var(--r2);
+      border:1px dashed rgba(106,167,255,.45);
+      background: rgba(106,167,255,.10);
+    }
+    .callout strong{color:var(--text)}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+    .mini{
+      border:1px solid var(--border);
+      background: rgba(13,26,48,.40);
+      border-radius: var(--r2);
+      padding:12px;
+    }
+    .mini h4{margin:0 0 8px;font-size:13px}
+    .mini p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+    .pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 10px;border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(15,28,51,.35);
+      color: var(--muted);
+      font-size:12px;
+    }
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono";
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 8px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.15);
+      color: rgba(234,241,255,.85);
+    }
+    .hide{display:none!important}
+
+    /* Quiz */
+    .quizWrap{
+      padding:14px 16px;
+    }
+    .quizTop{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+      margin-bottom:10px;
+    }
+    .quizControls{
+      display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+    }
+    .btn{
+      border:1px solid var(--border);
+      background: rgba(15,28,51,.45);
+      color: var(--text);
+      padding:10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      transition:.12s ease;
+      font-weight:650;
+      font-size:13px;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(15,28,51,.62)}
+    .btn.primary{border-color: rgba(106,167,255,.55); background: rgba(106,167,255,.16)}
+    .btn.good{border-color: rgba(124,240,198,.45); background: rgba(124,240,198,.10)}
+    .btn.warn{border-color: rgba(255,201,77,.45); background: rgba(255,201,77,.10)}
+    .btn.bad{border-color: rgba(255,106,106,.45); background: rgba(255,106,106,.10)}
+    .select, .num{
+      border:1px solid var(--border);
+      background: rgba(15,28,51,.45);
+      color: var(--text);
+      padding:10px 12px;
+      border-radius: 14px;
+      outline:none;
+      font-weight:600;
+      font-size:13px;
+    }
+    .quizMeta{
+      display:flex; gap:10px; flex-wrap:wrap; color: var(--muted);
+      font-size:12px;
+      align-items:center;
+    }
+    .progress{
+      height:10px;
+      width: 240px;
+      max-width: 70vw;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      overflow:hidden;
+      background: rgba(0,0,0,.18);
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition:.2s ease;
+    }
+    .qCard{
+      margin-top:10px;
+      border:1px solid var(--border);
+      background: rgba(13,26,48,.40);
+      border-radius: var(--r);
+      padding:14px;
+    }
+    .qHead{
+      display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      margin-bottom:10px;
+      align-items:flex-start;
+    }
+    .qTitle{font-weight:800; font-size:14px}
+    .qSub{color: var(--muted); font-size:12px; margin-top:4px}
+    .qTopic{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      color: rgba(234,241,255,.90);
+      background: rgba(106,167,255,.12);
+      height:fit-content;
+    }
+    .options{display:grid; gap:8px; margin-top:10px}
+    .opt{
+      border:1px solid var(--border);
+      background: rgba(15,28,51,.35);
+      border-radius: 14px;
+      padding:10px 12px;
+      cursor:pointer;
+      transition:.12s ease;
+      display:flex; gap:10px;
+      align-items:flex-start;
+    }
+    .opt:hover{transform: translateY(-1px); background: rgba(15,28,51,.55)}
+    .opt input{margin-top:3px}
+    .explain{
+      margin-top:12px;
+      padding:12px;
+      border-radius: var(--r2);
+      border:1px dashed rgba(167,183,214,.35);
+      color: rgba(234,241,255,.92);
+      background: rgba(0,0,0,.12);
+      display:none;
+    }
+    .explain.show{display:block}
+    .resultLine{
+      margin-top:12px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      color: var(--muted);
+      font-size:12px;
+    }
+    .badge{
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.12);
+      font-weight:700;
+    }
+    .badge.good{border-color: rgba(124,240,198,.45); background: rgba(124,240,198,.10); color: rgba(234,241,255,.95)}
+    .badge.bad{border-color: rgba(255,106,106,.45); background: rgba(255,106,106,.10); color: rgba(234,241,255,.95)}
+    .review{
+      margin-top:14px;
+      border-top:1px solid var(--border);
+      padding-top:12px;
+      display:none;
+    }
+    .review.show{display:block}
+    .revItem{
+      padding:10px 0;
+      border-bottom:1px solid var(--border);
+    }
+    .revItem:last-child{border-bottom:none}
+    .revQ{font-weight:800; font-size:13px}
+    .revA{color: var(--muted); font-size:12px; margin-top:6px; line-height:1.45}
+    .revA b{color: rgba(234,241,255,.95)}
+    .mono{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono";
+      font-size: 12px;
+      color: rgba(234,241,255,.88);
+      background: rgba(0,0,0,.18);
+      border:1px solid var(--border);
+      padding:10px;
+      border-radius: 14px;
+      overflow:auto;
+    }
+
+    @media (max-width: 980px){
+      .app{grid-template-columns:1fr}
+      .sidebar{position:relative;height:auto;border-right:none;border-bottom:1px solid var(--border)}
+      .progress{width:100%}
+      .two{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>SCO — Samenvatting + Quiz</h1>
+          <p>Tabs per hoorcollege • tentamenniveau quiz</p>
+        </div>
+      </div>
+
+      <div class="search">
+        <input id="q" placeholder="Zoek in huidige tab (bv. KOOP, bullwhip, Little, Cpk, bottleneck)..." />
+      </div>
+
+      <div class="nav" id="nav">
+        <button class="active" data-target="hc1">Hoorcollege 1<small>OSCM, proces/lay-out, KOOP</small></button>
+        <button data-target="hc2">Hoorcollege 2<small>Risk, capaciteit, performance frontier</small></button>
+        <button data-target="hc3">Hoorcollege 3<small>Kwaliteit, COQ, Lean toolset</small></button>
+        <button data-target="hc4">Hoorcollege 4<small>Duurzaamheid, TBL, green sourcing</small></button>
+        <button data-target="hc5">Hoorcollege 5<small>Transport, logistiek, innovatie</small></button>
+        <button data-target="hc6">Hoorcollege 6<small>Strategisch inkopen, TCO, bullwhip</small></button>
+        <button data-target="dpe">Deterministic PE<small>Doorlooptijd, bottleneck, WIP</small></button>
+        <button data-target="spc">SPC / Quality<small>p-chart, c-chart, capability</small></button>
+        <button data-target="formules">Formules (cheatsheet)<small>Alles op 1 plek</small></button>
+        <button data-target="quiz">Quiz (≥50 vragen)<small>60 tentamenvragen + uitleg</small></button>
+      </div>
+
+      <div class="hint">
+        Tip: druk op <span class="kbd">/</span> om direct te zoeken. Zoek filtert alleen de <b>huidige tab</b>.
+        Quiz: kies onderwerp, #vragen, randomize, en start.
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="wrap">
+        <div class="topbar">
+          <div class="title">
+            <h2 id="pageTitle">Hoorcollege 1 — Intro, processen, lay-out & KOOP</h2>
+            <p id="pageSub">Uitgebreide leer-samenvatting (zoals jouw voorbeeld): uitleg, verbanden, tentamenfocus.</p>
+          </div>
+          <div class="chiprow">
+            <span class="chip">Uitgebreid</span>
+            <span class="chip">Overzichtelijk</span>
+            <span class="chip">Tentamenfocus</span>
+            <span class="chip">Quiz 60Q</span>
+          </div>
+        </div>
+
+        <!-- HC1 -->
+        <section id="hc1" class="grid">
+          <div class="card">
+            <details open>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">1) Wat is Operations & Supply Chain Management (OSCM)?</div>
+                  <div class="s-sub">Definitie • waarom supply chains “concurreren” • flow van materiaal & info</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  Operations & Supply Chain Management gaat over het <b>ontwerpen</b>, <b>aansturen</b> en <b>verbeteren</b>
+                  van processen die producten en diensten voortbrengen. Het kernidee is dat je prestaties (kosten, kwaliteit,
+                  levertijd, betrouwbaarheid, flexibiliteit) niet “toevallig” ontstaan, maar het gevolg zijn van keuzes over
+                  processen, capaciteiten, voorraden, leveranciers en logistiek.
+                </p>
+                <p>
+                  In moderne ketens is één organisatie zelden volledig “in control”. Bedrijven zijn afhankelijk van leveranciers,
+                  transport, assemblagepartners, DC’s en retailers. Daardoor concurreren vaak <b>supply chains als geheel</b>:
+                  een supergoed product met slechte beschikbaarheid of onbetrouwbare levering verliest alsnog marktaandeel.
+                </p>
+                <div class="two">
+                  <div class="mini">
+                    <h4>Operations Management (OM)</h4>
+                    <p>Focus: interne processen binnen de organisatie. Hoe produceer/lever je efficiënt en betrouwbaar?</p>
+                  </div>
+                  <div class="mini">
+                    <h4>Supply Chain Management (SCM)</h4>
+                    <p>Focus: end-to-end stromen tussen organisaties. Afstemming van vraag/aanbod + relaties/logistiek.</p>
+                  </div>
+                </div>
+                <div class="callout">
+                  <strong>Tentamentip:</strong> als je gevraagd wordt “kern van OM vs SCM”, geef altijd <b>definitie + voorbeeld uit case</b>.
+                  OM = optimaliseren van interne stappen; SCM = afstemmen en organiseren van stromen over organisaties heen.
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">2) De 5 kernprocessen van de supply chain</div>
+                  <div class="s-sub">Planning • Sourcing • Making • Delivering • Returning</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  Een standaard kapstok om supply chains te beschrijven is het 5-processenmodel:
+                </p>
+                <ul>
+                  <li><b>Planning</b>: forecast, S&OP, capaciteit/voorraad plannen, service targets.</li>
+                  <li><b>Sourcing</b>: leveranciersselectie, contracten, prestaties, risico’s, prijzen.</li>
+                  <li><b>Making</b>: productie/assemblage, kwaliteitscontrole, scheduling, maintenance.</li>
+                  <li><b>Delivering</b>: orderpicking, transport, last-mile, distributienetwerk, returns processing.</li>
+                  <li><b>Returning</b>: retourlogistiek, herstel, recycling, klachten, warranty.</li>
+                </ul>
+                <p>
+                  Op tentamen komt dit terug als: “plaats activiteiten in de juiste categorie” of “leg uit waar in de keten het probleem zit”.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">3) Proceskeuze en lay-out in de maakindustrie</div>
+                  <div class="s-sub">Volume–variëteit • efficiëntie vs flexibiliteit • wat herken je in cases?</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  Proceskeuze (process selection) hangt sterk samen met <b>variëteit</b> (hoeveel verschillende producten)
+                  en <b>volume</b> (hoeveel stuks per product). Vaak: hoge variëteit ↔ laag volume; laag variëteit ↔ hoog volume.
+                  Dit bepaalt of je een flexibele inrichting nodig hebt of juist maximale efficiëntie.
+                </p>
+                <ul>
+                  <li><b>Hoge variëteit / laag volume</b> → maatwerk, moeilijk te standaardiseren, vaak hogere kosten per stuk.</li>
+                  <li><b>Laag variëteit / hoog volume</b> → standaard, schaalvoordelen, vaak lage kosten per stuk.</li>
+                </ul>
+                <p>
+                  Lay-out gaat om de <b>fysieke inrichting</b>: waar staan machines/mensen en hoe loopt de flow.
+                  In tentamenvragen moet je vaak verklaren waarom een bepaalde lay-out leidt tot wachttijden, bottlenecks of transportverlies.
+                </p>
+                <div class="callout">
+                  <strong>Exam-structuur:</strong> noem bij proces/lay-out altijd: (1) volume & variëteit, (2) gewenste prestatiematen,
+                  (3) verwachte effecten op doorlooptijd/WIP/flexibiliteit.
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">4) KOOP (Customer Order Decoupling Point)</div>
+                  <div class="s-sub">Push vs pull • MTS/ATO/MTO/PTO/ETO • trade-offs</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  KOOP is het punt waar je supply chain overgaat van <b>forecast-driven (push)</b> naar <b>order-driven (pull)</b>.
+                  Voor KOOP produceer je “anoniem” (op basis van voorspelling) en na KOOP wordt het klantspecifiek.
+                </p>
+                <div class="two">
+                  <div class="mini">
+                    <h4>Vroeg KOOP (bijv. MTS)</h4>
+                    <p>Snelle levering mogelijk, maar hogere voorraadrisico’s (overstock/obsolete).</p>
+                  </div>
+                  <div class="mini">
+                    <h4>Laat KOOP (bijv. MTO/ETO)</h4>
+                    <p>Minder voorraad, meer maatwerk, maar langere levertijd en hogere druk op capaciteit.</p>
+                  </div>
+                </div>
+                <h3>KOOP-typen (wat je echt moet kunnen)</h3>
+                <ul>
+                  <li><b>MTS</b> (Make-to-Stock): produceren op voorraad, snel leveren.</li>
+                  <li><b>ATO</b> (Assemble-to-Order): modules op voorraad, assembleren na order.</li>
+                  <li><b>MTO</b> (Make-to-Order): produceren start na order, langere levertijd.</li>
+                  <li><b>PTO</b> (Package-to-Order): product is klaar, verpakking/customization na order.</li>
+                  <li><b>ETO</b> (Engineer-to-Order): engineering/design start pas na order.</li>
+                </ul>
+                <div class="callout">
+                  <strong>KOOP-vraag aanpak:</strong>
+                  teken proces + voorraden → markeer waar order instroomt → label type → bespreek trade-off (lead time vs voorraad/flex).
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- HC2 -->
+        <section id="hc2" class="grid hide">
+          <div class="card">
+            <details open>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">1) Risicomanagement en robuuste supply chains</div>
+                  <div class="s-sub">3-stappen raamwerk • waarom mapping moeilijk is • biases</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  In globale supply chains zijn verstoringen (disruptions) normaal: stakingen, geopolitiek, branden, supplier failures,
+                  transportcongestie, cyber-incidenten. Het college introduceert een eenvoudig, tentamen-bruikbaar raamwerk:
+                </p>
+                <ol>
+                  <li><b>Identificeer</b> mogelijke verstoringen (waar? bij welke leveranciers/locaties/transportlijnen?).</li>
+                  <li><b>Analyseer impact</b> (service, omzet, kosten, reputatie, hersteltijd).</li>
+                  <li><b>Ontwikkel plannen</b> om impact te beperken (buffers, alternatieven, redesign, contracten, visibility).</li>
+                </ol>
+                <p>
+                  Een belangrijk punt: supply chain mapping is lastig omdat ketens <b>complex en dynamisch</b> zijn,
+                  met overlap tussen industrieën. Je weet vaak niet wie de “supplier van je supplier” is.
+                </p>
+                <h3>Biases (tentamenfavoriet in uitlegvragen)</h3>
+                <ul>
+                  <li><b>Availability heuristic</b>: je overschat risico’s die makkelijk te herinneren zijn.</li>
+                  <li><b>Recency bias</b>: recente gebeurtenissen wegen te zwaar.</li>
+                  <li><b>Anchoring</b>: je blijft hangen aan eerste info/inschatting.</li>
+                </ul>
+                <div class="callout">
+                  <strong>Exam tip:</strong> bij “R = kans × impact” mag je dat noemen, maar leg uit waarom dat té simpel kan zijn
+                  (correlaties, onbekende kansen, cascades, hersteltijd).
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">2) Capaciteitsmanagement</div>
+                  <div class="s-sub">Over-/ondercapaciteit • service levels • speciaal bij services</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  Capaciteit is de maximale output per tijdseenheid, gegeven resources (mensen, machines, ruimte).
+                  Het managen van capaciteit is een klassieke trade-off:
+                </p>
+                <ul>
+                  <li><b>Te veel capaciteit</b> → hoge vaste kosten / lage bezettingsgraad.</li>
+                  <li><b>Te weinig capaciteit</b> → wachttijden, nee-verkoop, lage leverbetrouwbaarheid.</li>
+                </ul>
+                <p>
+                  In services is capaciteit extra kritisch omdat je vaak geen voorraadbuffer hebt: lege stoelen in een vliegtuig,
+                  lege hotelkamers, ongebruikte consulttijd zijn verloren.
+                </p>
+                <div class="callout">
+                  <strong>Tentamenstructuur:</strong> benoem altijd: (1) capaciteitseenheid (per uur/dag), (2) vraagvariabiliteit,
+                  (3) service-implicaties van mismatch.
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">3) Prestatiematen, trade-offs en performance frontier</div>
+                  <div class="s-sub">Waarom je niet alles tegelijk maximaliseert • frontier opschuiven</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  Prestatiematen (competitive dimensions) zijn o.a. kosten, kwaliteit, snelheid, betrouwbaarheid, flexibiliteit,
+                  innovatie-snelheid. In de praktijk bestaan er trade-offs: meer flexibiliteit kan hogere kosten geven,
+                  hogere voorraad kan service verbeteren maar kost kapitaal.
+                </p>
+                <p>
+                  De performance frontier is het idee dat er een set van “best haalbare” combinaties bestaat gegeven technologie en proceskeuzes.
+                  Zonder innovatie kun je vaak alleen <b>langs</b> de frontier bewegen (iets beter op één dimensie betekent meestal slechter op een andere).
+                  Door procesinnovatie/verbetering kun je de frontier <b>opschuiven</b>.
+                </p>
+                <div class="two">
+                  <div class="mini">
+                    <h4>Langs de frontier</h4>
+                    <p>Je kiest een ander punt: bv. lagere kosten maar ook minder flexibiliteit.</p>
+                  </div>
+                  <div class="mini">
+                    <h4>Frontier opschuiven</h4>
+                    <p>Door Lean/automatisering/nieuw ontwerp: je wordt tegelijk goedkoper én sneller.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- HC3 -->
+        <section id="hc3" class="grid hide">
+          <div class="card">
+            <details open>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">1) Kwaliteitsmanagement en continu verbeteren</div>
+                  <div class="s-sub">Cost of Quality • waarom preventie goedkoper is • methoden</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  Kwaliteit is niet alleen “inspecteren”. Het gaat om het inrichten van processen zodat fouten minder ontstaan.
+                  Het college gebruikt het Cost of Quality (COQ) principe: fouten komen voor, voorkomen is goedkoper, kwaliteit is meetbaar.
+                </p>
+                <h3>Cost of Quality (COQ)</h3>
+                <ul>
+                  <li><b>Beheerskosten</b>:
+                    <ul>
+                      <li><b>Preventie</b>: training, procesontwerp, supplier development.</li>
+                      <li><b>Taxatie/Appraisal</b>: inspecties, audits, testen (SQC).</li>
+                    </ul>
+                  </li>
+                  <li><b>Faalkosten</b>:
+                    <ul>
+                      <li><b>Intern</b>: herwerk, scrap, productiviteitsverlies, opnieuw plannen.</li>
+                      <li><b>Extern</b>: returns, garantie/recalls, reputatieschade, verloren klanten.</li>
+                    </ul>
+                  </li>
+                </ul>
+                <div class="callout">
+                  <strong>Tentamenfavoriet:</strong> leg uit waarom faalkosten “exploderen” als je pas laat ontdekt (kosten van detectie neemt toe per stadium).
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">2) Lean supply chains (conceptueel)</div>
+                  <div class="s-sub">Waarde • flow • waste • kwetsbaarheid bij schokken</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  Lean richt zich op het maximaliseren van klantwaarde door verspilling (waste) te elimineren en flow te verbeteren.
+                  In supply chains betekent dit vaak: kortere doorlooptijden, lagere voorraden, minder fouten, hogere voorspelbaarheid.
+                </p>
+                <p>
+                  Een nuance: “te lean” kan ketens kwetsbaar maken bij verstoringen omdat buffers verdwijnen. In tentamenantwoorden scoor je punten
+                  als je zowel de voordelen als het risico benoemt.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">3) Lean toolset (wat je moet kunnen uitleggen)</div>
+                  <div class="s-sub">5S • VSM • SMED • Kanban • Poka-yoke • Kaizen • Visual management</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  In tentamenvragen gaat het zelden om “noem alleen maar tools”. Het gaat om:
+                  <b>wat lost het op</b>, <b>hoe werkt het</b>, en <b>wat is het effect op prestaties</b>.
+                </p>
+                <ul>
+                  <li><b>5S</b>: ordenen en standaardiseren → minder zoek-/wacht-/fouttijd.</li>
+                  <li><b>Value Stream Mapping</b>: maak flow + waste zichtbaar → verbeterplan.</li>
+                  <li><b>SMED</b>: sneller omstellen → kleinere batches, minder WIP, meer flexibiliteit.</li>
+                  <li><b>Kanban</b>: pull-systeem met visuele signalen → voorkomt overproductie.</li>
+                  <li><b>Poka-yoke</b>: foutpreventie door ontwerp → minder defects.</li>
+                  <li><b>Kaizen</b>: continue kleine verbeteringen → duurzame performance.</li>
+                </ul>
+                <div class="callout">
+                  <strong>Antwoordtemplate (altijd goed):</strong> definitie (1 zin) → probleem (1 zin) → effect (1 zin) → mini-voorbeeld (1 zin).
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- HC4 -->
+        <section id="hc4" class="grid hide">
+          <div class="card">
+            <details open>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">1) Triple Bottom Line (TBL): People • Planet • Profit</div>
+                  <div class="s-sub">Wat is duurzaamheid? • waarom doelen botsen • stakeholders</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  Duurzaamheid wordt vaak uitgelegd via de Triple Bottom Line: organisaties moeten niet alleen economisch presteren (Profit),
+                  maar ook rekening houden met sociale effecten (People) en milieu/klimaat (Planet). In supply chains is dit extra relevant
+                  omdat veel impact buiten de eigen organisatie ligt (bij leveranciers, transport, grondstoffen).
+                </p>
+                <h3>Belangrijke tentamenlogica</h3>
+                <ul>
+                  <li>Je moet kunnen uitleggen dat TBL vaak <b>spanningen</b> creëert: een verbetering in Planet kan kosten verhogen (Profit) of banen kosten (People).</li>
+                  <li>Stakeholders ≠ shareholders: stakeholders zijn alle partijen die beïnvloed worden (werknemers, omgeving, klanten, leveranciers, NGO’s).</li>
+                </ul>
+                <div class="callout">
+                  <strong>Tentamenfavoriet:</strong> noem 2 doelen uit 2 verschillende dimensies + leg uit waarom ze botsen in een realistische supply chain.
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">2) Green sourcing: inkopen met oog voor milieu</div>
+                  <div class="s-sub">Van kostenfocus naar duurzame criteria • supplier engagement</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  Green sourcing betekent dat inkoop niet alleen op prijs stuurt, maar ook op milieu-impact:
+                  energieverbruik, afval, recyclability, gerecyclede materialen, nieuwe duurzame technologie.
+                </p>
+                <h3>Praktische stappen (goed voor tentamenvraag “hoe pak je dit aan?”)</h3>
+                <ol>
+                  <li>Beoordeel kansen en prioriteiten (waar zit grootste impact/kosten?).</li>
+                  <li>Betrek interne stakeholders (cross-functional ownership).</li>
+                  <li>Analyseer supply base (welke leveranciers kunnen mee?).</li>
+                  <li>Ontwikkel sourcingstrategie met meetbare criteria.</li>
+                  <li>Implementeer (selectie, contracten, eisen).</li>
+                  <li>Institutionaliseer (metrics, audits, continue verbetering).</li>
+                </ol>
+                <div class="callout">
+                  <strong>Exam tip:</strong> duurzaamheid zit vaak “in de keten”. Noem dus ook supplier-of-supplier, audits, samenwerking, sector-initiatieven.
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- HC5 -->
+        <section id="hc5" class="grid hide">
+          <div class="card">
+            <details open>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">1) Logistieke beslissingen: netwerken, DC’s, voorraad, planning</div>
+                  <div class="s-sub">Welke keuzes maken grote impact op kosten en service?</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  Logistiek gaat over het ontwerpen en besturen van fysieke stromen (en bijbehorende informatie).
+                  Typische beslissingen zijn: aantal/locatie van magazijnen en fabrieken, welke klanten door welk DC worden bediend,
+                  magazijnontwerp, voorraadbeleid, transportplanning en modaliteitskeuze.
+                </p>
+                <p>
+                  Deze keuzes beïnvloeden o.a. transportkosten, voorraadkosten (kapitaal + risico), levertijd en betrouwbaarheid.
+                  In tentamenvragen moet je vaak uitleggen waarom “meer DC’s” service kan verbeteren maar ook kosten verhoogt.
+                </p>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">2) Transportmodaliteiten en trade-offs</div>
+                  <div class="s-sub">Water • Weg • Lucht • Rail • Pipeline • Last-mile</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  Elke modaliteit heeft typische eigenschappen:
+                </p>
+                <ul>
+                  <li><b>Water</b>: goedkoop per unit, hoge capaciteit, langzaam → hogere pipeline-inventory en risico’s.</li>
+                  <li><b>Weg</b>: flexibel, breed inzetbaar, relatief snel, maar afhankelijk van congestie/arbeid.</li>
+                  <li><b>Lucht</b>: snelst maar duur → vooral voor high value / lage gewicht producten.</li>
+                  <li><b>Rail</b>: relatief goedkoop, hoge volumes, infrastructuur niet overal matchend.</li>
+                  <li><b>Pipeline</b>: goedkoop per volume maar hoge investering → alleen bulk vloeistoffen/gassen.</li>
+                  <li><b>Last-mile</b>: arbeidsintensief en vaak duurste stuk per package.</li>
+                </ul>
+                <div class="callout">
+                  <strong>Tentamenstructuur:</strong> kies modaliteit door 5 criteria te noemen: kosten, snelheid, betrouwbaarheid, flexibiliteit, duurzaamheid/risico.
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">3) Logistieke innovatie (exam: toepassingen + risico’s)</div>
+                  <div class="s-sub">Platforms • pakketpunten • autonome voertuigen/drones</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  Innovatie in logistiek gaat vaak over: betere bundeling, minder last-mile kosten, hogere visibility en lagere uitstoot.
+                  Denk aan platformtechnologie (matching capaciteit), pakketpunten (bundeling), elektrische voertuigen en autonome delivery.
+                </p>
+                <p>
+                  In tentamenantwoorden scoor je extra als je ook de randvoorwaarden noemt: regelgeving, veiligheid, acceptatie, infrastructuur,
+                  en de trade-off tussen service en duurzaamheid.
+                </p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- HC6 -->
+        <section id="hc6" class="grid hide">
+          <div class="card">
+            <details open>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">1) Purchasing vs (Strategic) Sourcing</div>
+                  <div class="s-sub">Transactioneel vs strategisch • waarde op lange termijn</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  Purchasing gaat vaak over het uitvoeren van aankopen: prijs, voorwaarden, bestellen. Strategic sourcing is breder:
+                  selecteren van leveranciers, contractstrategie, relatieontwikkeling, risico’s en innovatie.
+                </p>
+                <div class="two">
+                  <div class="mini">
+                    <h4>Purchasing</h4>
+                    <p>Kortere horizon, focus op prijs/requirements, proces efficiënt uitvoeren.</p>
+                  </div>
+                  <div class="mini">
+                    <h4>Strategic Sourcing</h4>
+                    <p>Langere horizon, focus op waarde, samenwerking, innovatie, risico’s, TCO.</p>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">2) Sourcing / Purchasing Design Matrix</div>
+                  <div class="s-sub">Contractduur • specificiteit • transactiekosten → passende aanpak</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  De matrix helpt bepalen welke inkoopaanpak past bij een aankoop:
+                  afhankelijk van contractduur, specificiteit van het product/dienst, en transactiekosten.
+                </p>
+                <h3>Begrippen die je moet herkennen en koppelen</h3>
+                <ul>
+                  <li><b>RFP (Request for Proposal)</b>: leveranciers doen voorstel (kwaliteit/aanpak belangrijk).</li>
+                  <li><b>RFB / Reverse auction</b>: prijscompetitie (meer commodity-achtig).</li>
+                  <li><b>Electronic catalog</b>: standaarditems, lage transactiekosten.</li>
+                  <li><b>Spot purchase</b>: ad-hoc kopen, korte horizon.</li>
+                  <li><b>VMI (Vendor Managed Inventory)</b>: leverancier beheert voorraad bij klant.</li>
+                  <li><b>Strategic alliance</b>: samenwerking met hoge specificiteit en langetermijnwaarde.</li>
+                </ul>
+                <div class="callout">
+                  <strong>Tentamenaanpak:</strong> bepaal eerst: (1) hoe specifiek? (2) hoe lang? (3) transactiekosten hoog/laag? → kies vakje + motiveer.
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">3) TCO, make-or-buy, bullwhip effect</div>
+                  <div class="s-sub">Verder kijken dan prijs • variatie neemt toe stroomopwaarts</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  <b>Total Cost of Ownership (TCO)</b> betekent dat je beslissingen niet alleen op aankoopprijs baseert, maar op alle kosten over de levenscyclus:
+                  logistiek, kwaliteit, risico, voorraad/kapitaal, service, contractkosten, etc. Op tentamen krijg je vaak punten voor een goede lijst met kostenposten.
+                </p>
+                <p>
+                  Het <b>bullwhip effect</b> is dat vraagvariatie groter wordt als je upstream kijkt, vaak door batching, forecasting updates,
+                  promoties (forward buying), rationing & gaming, en lange lead times. Dit leidt tot inefficiënties: te veel voorraad, te weinig capaciteit,
+                  schommelingen in productie.
+                </p>
+                <div class="callout">
+                  <strong>Mitigatie (bullwhip):</strong> info sharing/visibility, kleinere batches, EDLP (minder promo’s),
+                  kortere lead times, VMI/CPFR.
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- DPE -->
+        <section id="dpe" class="grid hide">
+          <div class="card">
+            <details open>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">Deterministic Performance Estimation (DPE)</div>
+                  <div class="s-sub">Doorlooptijd • throughput • bottleneck • utilization • WIP</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  DPE is een manier om processen te analyseren met “deterministische” (gemiddelde) tijden. Je gebruikt het om
+                  snelle berekeningen te doen voor: <b>doorlooptijd</b> (throughput time), <b>output</b> (throughput rate),
+                  <b>bottleneck</b>, <b>bezettingsgraad</b> en <b>WIP</b>.
+                </p>
+                <h3>Kernstappen in bijna elke DPE-opgave</h3>
+                <ol>
+                  <li>Bereken capaciteit per processtap (jobs/uur) → <b>bottleneck</b> = laagste capaciteit.</li>
+                  <li>Throughput van systeem = min(aankomst, bottleneck-capaciteit).</li>
+                  <li>Doorlooptijd = som bewerkingstijden + wachttijden/parallelle paden (vaak met verwachtingswaarde).</li>
+                  <li>Utilization = throughput / capaciteit (of workload/capacity).</li>
+                  <li>WIP via Little’s Law: <b>WIP = TH × Flow time</b> (steady state).</li>
+                </ol>
+                <div class="callout">
+                  <strong>Veelgemaakte fout:</strong> units door elkaar (min vs uur) of paden niet gewogen met kansen.
+                </div>
+
+                <h3>Mini-template voor paden met kansen</h3>
+                <div class="mono">
+Verwachte doorlooptijd = Σ (kans pad i × doorlooptijd pad i)
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- SPC -->
+        <section id="spc" class="grid hide">
+          <div class="card">
+            <details open>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">SPC / Statistical Quality Control</div>
+                  <div class="s-sub">Control charts • assignable variation • capability (Cpk)</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <p>
+                  Control charts zijn bedoeld om te bepalen of een proces “in control” is: variatie komt alleen door toevalsruis (common cause)
+                  of is er evidence van aanwijsbare oorzaken (assignable causes). 3-sigma control limits dekken ~99,7% als het proces stabiel is.
+                </p>
+                <h3>Welke chart wanneer?</h3>
+                <ul>
+                  <li><b>p-chart</b>: proportie defecte producten (defect/goed) per steekproef.</li>
+                  <li><b>c-chart</b>: aantal defecten per product (count of defects).</li>
+                  <li><b>X̄-chart</b>: gemiddelde van continue metingen per sample.</li>
+                  <li><b>R-chart</b>: spreiding (range) per sample.</li>
+                </ul>
+                <h3>Proces capability (Cpk)</h3>
+                <p>
+                  Capability vergelijkt procesvariatie met specs (LSL/USL). Cpk neemt ook mean-shift mee:
+                  lage Cpk betekent grote kans buiten specs of proces niet gecentreerd.
+                </p>
+                <div class="callout">
+                  <strong>Tentamenfocus:</strong> (1) bereken Cpk, (2) bereken Z-scores en defectkans, (3) lees control chart: punten buiten limieten of non-random patterns.
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- FORMULES -->
+        <section id="formules" class="grid hide">
+          <div class="card">
+            <details open>
+              <summary>
+                <div class="s-left">
+                  <div class="s-title">Formules — alles op één plek</div>
+                  <div class="s-sub">Little • DPE • Line balancing • SPC • Capability</div>
+                </div>
+                <div class="arrow">›</div>
+              </summary>
+              <div class="content">
+                <div class="mono">
+Little’s Law:
+WIP = TH × Flow time
+
+p-chart:
+p̄ = totaal defect / (aantal samples × n)
+sp = √( p̄(1−p̄) / n )
+UCL = p̄ + z·sp
+LCL = max(0, p̄ − z·sp)
+
+c-chart:
+c̄ = gemiddelde defecten per item
+sc = √c̄
+UCL = c̄ + z·sc
+LCL = max(0, c̄ − z·sc)
+
+X̄- en R-charts:
+UCLx = X̄̄ + A2·R̄
+LCLx = X̄̄ − A2·R̄
+UCLr = D4·R̄
+LCLr = D3·R̄
+
+Capability:
+Cpk = min( (X̄ − LSL)/(3σ), (USL − X̄)/(3σ) )
+ZLSL = (LSL − X̄)/σ
+ZUSL = (USL − X̄)/σ
+P(out of specs) = G(ZLSL) + (1 − G(ZUSL))
+
+Kanban (cards/containers):
+k = D·L·(1+S) / C
+                </div>
+                <div class="callout">
+                  <strong>Tip:</strong> als je wilt kan ik dit uitbreiden met jouw exacte formuleblad-tabellen (A2/D3/D4) en een “units-check” helper.
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- QUIZ -->
+        <section id="quiz" class="grid hide">
+          <div class="card">
+            <div class="quizWrap">
+              <div class="quizTop">
+                <div>
+                  <div class="s-title" style="font-size:16px;font-weight:850">Quiz — 60 tentamenvragen (MC)</div>
+                  <div class="s-sub">Kies onderwerp + #vragen → Start → Na afloop krijg je review + uitleg per vraag</div>
+                </div>
+                <div class="quizControls">
+                  <select id="topicSel" class="select" title="Onderwerp">
+                    <option value="ALL">Alle onderwerpen</option>
+                    <option value="HC1">HC1 OSCM/KOOP</option>
+                    <option value="HC2">HC2 Risk/Capacity/Frontier</option>
+                    <option value="HC3">HC3 Quality/Lean</option>
+                    <option value="HC4">HC4 Sustainability/TBL</option>
+                    <option value="HC5">HC5 Logistics/Transport</option>
+                    <option value="HC6">HC6 Sourcing/TCO/Bullwhip</option>
+                    <option value="DPE">Deterministic PE</option>
+                    <option value="SPC">SPC/Capability</option>
+                  </select>
+
+                  <select id="countSel" class="select" title="# Vragen">
+                    <option>10</option><option>15</option><option>20</option><option>25</option>
+                    <option selected>30</option><option>40</option><option>50</option><option>60</option>
+                  </select>
+
+                  <select id="shuffleSel" class="select" title="Randomize">
+                    <option value="YES" selected>Randomize: aan</option>
+                    <option value="NO">Randomize: uit</option>
+                  </select>
+
+                  <select id="timerSel" class="select" title="Timer">
+                    <option value="OFF" selected>Timer: uit</option>
+                    <option value="ON">Timer: aan</option>
+                  </select>
+
+                  <button id="startBtn" class="btn primary">Start</button>
+                  <button id="resetBtn" class="btn">Reset</button>
+                </div>
+              </div>
+
+              <div class="quizMeta">
+                <div class="progress"><div class="bar" id="bar"></div></div>
+                <div id="metaText">Nog niet gestart.</div>
+                <div id="timerText" class="badge" style="display:none">00:00</div>
+              </div>
+
+              <div id="qHost"></div>
+              <div class="review" id="review"></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // ---------- NAV + SEARCH ----------
+    const nav = document.getElementById('nav');
+    const buttons = [...nav.querySelectorAll('button[data-target]')];
+    const sections = [...document.querySelectorAll('main section')];
+    const pageTitle = document.getElementById('pageTitle');
+    const pageSub = document.getElementById('pageSub');
+    const q = document.getElementById('q');
+
+    const meta = {
+      hc1:{t:'Hoorcollege 1 — Intro, processen, lay-out & KOOP', s:'OSCM fundamentals + proceskeuze + KOOP en tentamenlogica.'},
+      hc2:{t:'Hoorcollege 2 — Risk, capaciteit & performance frontier', s:'Risk framework, biases, capaciteits-trade-offs, frontier.'},
+      hc3:{t:'Hoorcollege 3 — Kwaliteit, COQ & Lean', s:'Cost of Quality, continu verbeteren, lean toolset + exam templates.'},
+      hc4:{t:'Hoorcollege 4 — Duurzame supply chains', s:'TBL: People/Planet/Profit, green sourcing en spanningsvelden.'},
+      hc5:{t:'Hoorcollege 5 — Transport & logistiek', s:'Netwerkbeslissingen, modaliteiten, logistieke innovatie.'},
+      hc6:{t:'Hoorcollege 6 — Strategisch inkopen', s:'Purchasing vs sourcing, matrix, TCO, bullwhip & mitigaties.'},
+      dpe:{t:'Deterministic Performance Estimation', s:'Doorlooptijd, throughput, bottleneck, utilization, WIP.'},
+      spc:{t:'SPC / Statistical Quality Control', s:'Control charts, assignable variation, capability (Cpk).'},
+      formules:{t:'Formules — cheatsheet', s:'Alle kernformules compact op 1 plek.'},
+      quiz:{t:'Quiz — tentamenniveau', s:'60 vragen. Kies onderwerp + hoeveelheid. Inclusief uitleg.'}
+    };
+
+    function show(id){
+      sections.forEach(s => s.classList.toggle('hide', s.id !== id));
+      buttons.forEach(b => b.classList.toggle('active', b.dataset.target === id));
+      pageTitle.textContent = meta[id].t;
+      pageSub.textContent = meta[id].s;
+      applySearch(q.value.trim());
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    buttons.forEach(b => b.addEventListener('click', ()=>show(b.dataset.target)));
+
+    function applySearch(term){
+      const activeId = buttons.find(b => b.classList.contains('active'))?.dataset.target || 'hc1';
+      const active = document.getElementById(activeId);
+      const blocks = [...active.querySelectorAll('details, .quizWrap, .card')];
+      if(!term){
+        blocks.forEach(x => x.classList.remove('hide'));
+        return;
+      }
+      const needle = term.toLowerCase();
+      blocks.forEach(x=>{
+        const text = x.innerText?.toLowerCase?.() || '';
+        const match = text.includes(needle);
+        x.classList.toggle('hide', !match);
+        if(match && x.tagName === 'DETAILS') x.open = true;
+      });
+    }
+    q.addEventListener('input', e=>applySearch(e.target.value.trim()));
+    window.addEventListener('keydown', (e)=>{
+      if(e.key==='/' && document.activeElement!==q){
+        e.preventDefault(); q.focus();
+      }
+    });
+
+    // ---------- QUIZ DATA (60 Q) ----------
+    // Each question: {id, topic, q, options:[...], answerIndex, explain}
+    const QUESTIONS = [
+      // HC1 (8)
+      {id:1,topic:'HC1',q:'Welke omschrijving past het best bij Operations Management (OM) in een casus?',options:[
+        'Afstemmen van stromen tussen leveranciers, producenten en klanten',
+        'Ontwerpen en verbeteren van interne processen die producten/diensten voortbrengen',
+        'Selecteren van transportmodaliteiten voor internationale handel',
+        'Bepalen van CO2-doelen voor de supply chain'
+      ],answerIndex:1,explain:'OM focust primair op interne processen (capaciteit, planning, kwaliteit, flow). SCM focust end-to-end tussen organisaties.'},
+
+      {id:2,topic:'HC1',q:'Wat beschrijft het Customer Order Decoupling Point (KOOP) het beste?',options:[
+        'Het punt waar de supply chain overstapt van push (forecast) naar pull (order-driven)',
+        'Het punt waar transport wordt uitbesteed aan een 3PL',
+        'Het punt waar een product de klant bereikt (last-mile)',
+        'Het punt waar defecten worden geteld in SPC'
+      ],answerIndex:0,explain:'KOOP scheidt anonieme voorraad/forecast activiteiten van klantspecifieke orderactiviteiten.'},
+
+      {id:3,topic:'HC1',q:'Een bedrijf maakt standaardmodules op voorraad, maar assembleert pas na klantorder. KOOP-type?',options:[
+        'MTS','ATO','MTO','ETO'
+      ],answerIndex:1,explain:'ATO = assemble-to-order: modules/onderdelen op voorraad, assemblage na order.'},
+
+      {id:4,topic:'HC1',q:'Wat is een correcte trade-off bij vroeg KOOP (bijv. MTS)?',options:[
+        'Lagere levertijd maar hogere voorraadrisico’s',
+        'Lagere voorraad maar langere engineeringfase',
+        'Hogere flexibiliteit zonder extra kosten',
+        'Geen effect op service levels'
+      ],answerIndex:0,explain:'Vroeg KOOP maakt snelle levering mogelijk, maar vereist voorraad (risico op overstock/obsolescence).'},
+      {id:5,topic:'HC1',q:'Welk van de volgende is GEEN van de 5 kernprocessen (Plan–Source–Make–Deliver–Return)?',options:[
+        'Planning','Sourcing','Marketing','Delivering'
+      ],answerIndex:2,explain:'Marketing hoort niet bij de standaard 5 supply chain processen.'},
+      {id:6,topic:'HC1',q:'Volume–variëteit logica: hoge variëteit & laag volume leidt meestal tot…',options:[
+        'Sterk gestandaardiseerde flowline met lage kosten per unit',
+        'Meer flexibiliteit, vaak hogere kosten per unit en complexere planning',
+        'Volledig voorraad-gedreven productie met ultrakorte levertijden',
+        'Geen invloed op proceskeuze'
+      ],answerIndex:1,explain:'Meer variëteit → meer complexiteit → flexibiliteit en hogere unit costs.'},
+      {id:7,topic:'HC1',q:'ETO (Engineer-to-Order) impliceert meestal:',options:[
+        'Engineering start pas na order, lange lead times, hoge specificiteit',
+        'Productie op voorraad, hoge betrouwbaarheid, lage variëteit',
+        'Alleen verpakking na order',
+        'Alleen transport na order'
+      ],answerIndex:0,explain:'ETO betekent dat ontwerp/engineering pas begint na klantorder.'},
+      {id:8,topic:'HC1',q:'Welke uitspraak is het meest correct?',options:[
+        'Supply chains zijn statisch; mapping is makkelijk',
+        'Bedrijven concurreren vaak als supply chain (end-to-end), niet alleen als losse firma',
+        'Voorraad heeft geen invloed op levertijd',
+        'KOOP is alleen relevant in diensten'
+      ],answerIndex:1,explain:'Performance hangt af van alle schakels; verstoringen of bottlenecks upstream werken door.'},
+
+      // HC2 (8)
+      {id:9,topic:'HC2',q:'Wat is de juiste volgorde van het risk management framework?',options:[
+        'Impact analyseren → plannen maken → risico’s identificeren',
+        'Risco’s identificeren → impact analyseren → plannen maken',
+        'Plannen maken → risico’s identificeren → impact analyseren',
+        'Forecast verbeteren → voorraad verlagen → leveranciers wisselen'
+      ],answerIndex:1,explain:'Stappen: (1) Identify, (2) Analyze impact, (3) Develop mitigation plans.'},
+      {id:10,topic:'HC2',q:'Recency bias betekent:',options:[
+        'Je overschat risico’s die makkelijk te herinneren zijn',
+        'Je weegt recente gebeurtenissen te zwaar in je risicobeoordeling',
+        'Je blijft vastzitten aan een eerste schatting',
+        'Je negeert alle nieuwe informatie'
+      ],answerIndex:1,explain:'Recency = recent weegt zwaarder dan oudere data.'},
+      {id:11,topic:'HC2',q:'Capaciteits-trade-off: te veel capaciteit leidt meestal tot:',options:[
+        'Wachttijden en lost sales',
+        'Hoge vaste kosten / lage bezettingsgraad',
+        'Hogere bullwhip',
+        'Altijd hogere productkwaliteit'
+      ],answerIndex:1,explain:'Overcapaciteit = dure resources die niet volledig gebruikt worden.'},
+      {id:12,topic:'HC2',q:'Performance frontier “opschuiven” betekent:',options:[
+        'Je kiest een ander punt langs dezelfde trade-off curve',
+        'Je verbetert tegelijk meerdere prestaties door procesinnovatie/verbetering',
+        'Je accepteert slechtere kwaliteit voor lagere kosten',
+        'Je verhoogt alleen de voorraad'
+      ],answerIndex:1,explain:'Opschuiven = nieuwe technologie/verbetering maakt betere combinaties mogelijk.'},
+      {id:13,topic:'HC2',q:'In services is capaciteit extra belangrijk omdat:',options:[
+        'Services altijd goedkoper zijn dan manufacturing',
+        'Services vaak niet opslaanbaar zijn; ongebruikte capaciteit is verloren',
+        'Services geen variatie hebben',
+        'Services geen wachttijden kennen'
+      ],answerIndex:1,explain:'Je kunt geen “voorraad van service” maken; capaciteit mismatch → wachttijd/lost sales.'},
+      {id:14,topic:'HC2',q:'Availability heuristic verwijst naar:',options:[
+        'Vasthouden aan een eerste anker',
+        'Kans op negatieve events structureel onderschatten',
+        'Risico’s overschatten die makkelijk te herinneren zijn',
+        'Alleen naar gemiddelde kosten kijken'
+      ],answerIndex:2,explain:'Availability = wat je je makkelijk herinnert lijkt waarschijnlijker.'},
+      {id:15,topic:'HC2',q:'Welke uitspraak over “risico = kans × impact” is het beste tentamen-antwoord?',options:[
+        'Altijd correct en voldoende',
+        'Te simpel: kansen/impact moeilijk te schatten, cascades en hersteltijd spelen mee',
+        'Onjuist: risico hangt alleen van impact af',
+        'Alleen toepasbaar bij supply chains met 1 leverancier'
+      ],answerIndex:1,explain:'In realiteit zijn kansen onbekend/afhankelijk, en recovery time/cascades belangrijk.'},
+      {id:16,topic:'HC2',q:'Welke set past het best bij typische prestatiematen?',options:[
+        'Kwaliteit, levertijd, betrouwbaarheid, flexibiliteit, kosten',
+        'CO2, winst, reclame, HR, IT',
+        'Transport, voorraad, productie, retouren, marketing',
+        'Geen van bovenstaande'
+      ],answerIndex:0,explain:'Competitive dimensions: cost, quality, speed, reliability, flexibility, innovation speed.'},
+
+      // HC3 (8)
+      {id:17,topic:'HC3',q:'Welke kosten horen bij “preventiekosten” in COQ?',options:[
+        'Herwerk na fout tijdens productie',
+        'Garantieclaims van klanten',
+        'Training en procesontwerp om fouten te voorkomen',
+        'Inspecties van gereed product'
+      ],answerIndex:2,explain:'Preventie = fouten voorkomen (training, ontwerp, supplier development).'},
+      {id:18,topic:'HC3',q:'Waarom zeggen we vaak “voorkomen is goedkoper”?',options:[
+        'Fouten komen nooit voor',
+        'Detectiekosten en faalkosten stijgen sterk als je later in de keten ontdekt',
+        'Inspectie is gratis',
+        'Klant merkt fouten niet'
+      ],answerIndex:1,explain:'Laat ontdekken → dure rework/recalls/reputatieschade.'},
+      {id:19,topic:'HC3',q:'Welke Lean tool richt zich primair op het verkorten van omsteltijden om kleinere batches mogelijk te maken?',options:[
+        '5S','SMED','Kanban','Gemba walk'
+      ],answerIndex:1,explain:'SMED = Single-Minute Exchange of Die → sneller omstellen → kleinere batches.'},
+      {id:20,topic:'HC3',q:'Wat is een correct effect van Kanban (pull) in een proces?',options:[
+        'Meer overproductie voor zekerheid',
+        'WIP beperken door productie te triggeren op downstream vraag',
+        'Altijd hogere batch sizes',
+        'Meer variatie zonder extra complexiteit'
+      ],answerIndex:1,explain:'Kanban werkt met signalen; je produceert pas als er vraag/ruimte is.'},
+      {id:21,topic:'HC3',q:'Poka-yoke betekent vooral:',options:[
+        'Inspecteren aan het einde',
+        'Fouten voorkomen door ontwerp (mistake-proofing)',
+        'Meer voorraad houden',
+        'Een transportmodaliteit kiezen'
+      ],answerIndex:1,explain:'Poka-yoke = error-proofing: fout kan niet (of valt meteen op).'},
+      {id:22,topic:'HC3',q:'Welke is GEEN Lean tool?',options:[
+        'Value Stream Mapping','SMED','Cpk','5S'
+      ],answerIndex:2,explain:'Cpk hoort bij capability/quality control, niet bij Lean toolset.'},
+      {id:23,topic:'HC3',q:'Welke categorie is “externe faalkosten” in COQ?',options:[
+        'Garantie/recalls en verloren klanten',
+        'Training en procesontwerp',
+        'Kwaliteitsaudits tijdens productie',
+        'Herwerk vóór verzending'
+      ],answerIndex:0,explain:'Extern falen gebeurt na levering aan klant → duur en reputatie-impact.'},
+      {id:24,topic:'HC3',q:'VSM (Value Stream Mapping) wordt vooral gebruikt om:',options:[
+        'Spec limits (USL/LSL) te bepalen',
+        'Flow en waste in een proces zichtbaar te maken om verbeterkansen te vinden',
+        'Transportmodaliteiten te vergelijken',
+        'Supplier contracten te onderhandelen'
+      ],answerIndex:1,explain:'VSM = kaart van value-adding en non-value-adding stappen + wachttijden.'},
+
+      // HC4 (7)
+      {id:25,topic:'HC4',q:'De Triple Bottom Line bestaat uit:',options:[
+        'Planning, Sourcing, Making',
+        'People, Planet, Profit',
+        'Kosten, Kwaliteit, Service',
+        'Lean, Six Sigma, TOC'
+      ],answerIndex:1,explain:'TBL = People (social), Planet (environment), Profit (economic).'},
+      {id:26,topic:'HC4',q:'Wat is een correct voorbeeld van spanning tussen TBL-dimensies?',options:[
+        'Lagere CO2 door duurdere materialen kan Profit onder druk zetten',
+        'Hogere winst leidt altijd tot lagere CO2',
+        'Sociale doelen hebben nooit kosten',
+        'Planet en People zijn hetzelfde'
+      ],answerIndex:0,explain:'TBL-doelen kunnen botsen: milieu vs kosten, social vs flexibiliteit, etc.'},
+      {id:27,topic:'HC4',q:'Green sourcing betekent vooral:',options:[
+        'Alleen op prijs inkopen',
+        'Inkopen met criteria voor milieu-impact en duurzaam materiaal/energie',
+        'Alleen lokaal inkopen ongeacht prestaties',
+        'Alleen reverse auctions gebruiken'
+      ],answerIndex:1,explain:'Green sourcing = duurzame criteria integreren in inkoopbeslissingen.'},
+      {id:28,topic:'HC4',q:'Stakeholders zijn:',options:[
+        'Alleen aandeelhouders',
+        'Alle partijen die direct/indirect beïnvloed worden door de organisatie',
+        'Alleen klanten',
+        'Alleen leveranciers'
+      ],answerIndex:1,explain:'Stakeholders omvatten werknemers, gemeenschap, klanten, leveranciers, NGOs, etc.'},
+      {id:29,topic:'HC4',q:'Waarom is duurzaamheid vaak “supply chain” i.p.v. alleen “operations”?',options:[
+        'Omdat milieu-impact alleen in fabrieken zit',
+        'Omdat veel impact upstream bij leveranciers/transport/grondstoffen ligt',
+        'Omdat operations niet meetbaar is',
+        'Omdat KOOP duurzaamheid bepaalt'
+      ],answerIndex:1,explain:'Veel CO2 en sociale issues zitten buiten de eigen organisatie (scope 3).'},
+      {id:30,topic:'HC4',q:'Welke stap past het best bij “institutionalize green sourcing”?',options:[
+        'Geen meting, alleen intenties',
+        'Metrics, audits, en continue monitoring van supplier performance',
+        'Alleen leveranciers wisselen',
+        'Alleen productontwerp aanpassen'
+      ],answerIndex:1,explain:'Institutionalize = verankeren met KPI’s, audits en structurele processen.'},
+      {id:31,topic:'HC4',q:'Een “duurzame” keuze die Planet verbetert maar People kan schaden is:',options:[
+        'Automation die uitstoot verlaagt maar banen reduceert',
+        'Training voor medewerkers',
+        'Veiligheidsmaatregelen in fabrieken',
+        'Fair wages voor leveranciers'
+      ],answerIndex:0,explain:'Automatisering kan milieu-efficiënt zijn, maar sociale impact hebben (jobs).'},
+      // HC5 (7)
+      {id:32,topic:'HC5',q:'Wat is een typische logistieke netwerkbeslissing?',options:[
+        'Welke advertentiecampagne je gebruikt',
+        'Aantal en locatie van distributiecentra',
+        'Welke Lean tool je gebruikt',
+        'Welke z-score je neemt'
+      ],answerIndex:1,explain:'Netwerkontwerp: #/locatie DC’s, allocatie klanten naar DC’s, etc.'},
+      {id:33,topic:'HC5',q:'Welke modaliteit is meestal het meest geschikt voor high value, low weight producten met hoge tijdsdruk?',options:[
+        'Water','Rail','Lucht','Pipeline'
+      ],answerIndex:2,explain:'Air is snel maar duur; geschikt voor high value/low weight.'},
+      {id:34,topic:'HC5',q:'Wat is een goede uitspraak over watertransport?',options:[
+        'Altijd het snelst',
+        'Lage kosten per product maar langzaam → hogere pipeline inventory',
+        'Niet geschikt voor bulk',
+        'Geen schaalvoordelen'
+      ],answerIndex:1,explain:'Water is goedkoop/hoog volume, maar langzaam → inventory/risk in transit.'},
+      {id:35,topic:'HC5',q:'Waarom is last-mile vaak duur?',options:[
+        'Omdat het altijd per schip gebeurt',
+        'Omdat het arbeidsintensief is en weinig bundelingsvoordelen heeft',
+        'Omdat het geen variatie heeft',
+        'Omdat pipeline altijd goedkoper is'
+      ],answerIndex:1,explain:'Last-mile: veel stops, kleine zendingen, arbeid → hoge kosten per package.'},
+      {id:36,topic:'HC5',q:'Meer distributiecentra leidt typisch tot:',options:[
+        'Langere levertijden voor klanten',
+        'Kortere afstanden naar klant (sneller) maar hogere vaste kosten en voorraad',
+        'Altijd lagere voorraad',
+        'Geen effect op service'
+      ],answerIndex:1,explain:'Meer DC’s = dichter bij klant (service) maar duplicatie inventory + fixed costs.'},
+      {id:37,topic:'HC5',q:'Wat is een voorbeeld van logistieke innovatie?',options:[
+        'Cpk-berekening','Poka-yoke','Pakketpunten / pick-up points','X-bar chart'
+      ],answerIndex:2,explain:'Pakketpunten helpen bundeling en verlagen last-mile kosten/emissies.'},
+      {id:38,topic:'HC5',q:'Welke set criteria is het best om modaliteit te kiezen?',options:[
+        'Kleur, merk, verpakking',
+        'Kosten, snelheid, betrouwbaarheid, flexibiliteit, duurzaamheid/risico',
+        'Alleen kosten',
+        'Alleen snelheid'
+      ],answerIndex:1,explain:'Tentamen: expliciet trade-offs benoemen over meerdere dimensies.'},
+
+      // HC6 (7)
+      {id:39,topic:'HC6',q:'Strategic sourcing onderscheidt zich van purchasing doordat het vooral focust op:',options:[
+        'Alleen bestellen',
+        'Langetermijnwaarde, relaties, risico’s en innovatie',
+        'Alleen transport',
+        'Alleen kwaliteitsinspectie'
+      ],answerIndex:1,explain:'Sourcing is strategischer en relationeel; purchasing is transactioneel.'},
+      {id:40,topic:'HC6',q:'Welke aanpak past het best bij commodity-like items met lage specificiteit?',options:[
+        'Strategic alliance',
+        'Reverse auction / RFB',
+        'ETO contract',
+        'VMI altijd'
+      ],answerIndex:1,explain:'Lage specificiteit → competitie op prijs mogelijk (auctions/RFB).'},
+      {id:41,topic:'HC6',q:'Wat is de kern van Total Cost of Ownership (TCO)?',options:[
+        'Alleen de purchase price',
+        'Alle kosten over de levenscyclus meenemen (kwaliteit, logistiek, risico, service, etc.)',
+        'Alleen CO2 kosten',
+        'Alleen contractduur'
+      ],answerIndex:1,explain:'TCO omvat breder kostenplaatje dan price: risk, quality, logistics, inventory, transactions.'},
+      {id:42,topic:'HC6',q:'Bullwhip effect betekent:',options:[
+        'Vraagvariatie wordt kleiner upstream',
+        'Vraagvariatie wordt groter upstream door o.a. batching/promotions/forecasting',
+        'Transport wordt altijd goedkoper',
+        'Voorraad verdwijnt uit de keten'
+      ],answerIndex:1,explain:'Bullwhip: amplificatie van variatie stroomopwaarts.'},
+      {id:43,topic:'HC6',q:'Welke is GEEN typische oorzaak van bullwhip?',options:[
+        'Order batching','Price promotions/forward buying','Kortere lead times','Rationing & gaming'
+      ],answerIndex:2,explain:'Kortere lead times verminderen juist bullwhip, ze veroorzaken het niet.'},
+      {id:44,topic:'HC6',q:'VMI kan bullwhip verminderen omdat:',options:[
+        'Retailer bestelt in grotere batches',
+        'Leverancier direct zicht heeft op retail-vraag en voorraad, en replenishment stuurt',
+        'Het altijd duurder is',
+        'Er geen forecast nodig is'
+      ],answerIndex:1,explain:'VMI verbetert info sharing/visibility en vermindert order-ruis.'},
+      {id:45,topic:'HC6',q:'Strategic alliance past vooral bij:',options:[
+        'Korte contractduur en lage specificiteit',
+        'Lange horizon, hoge specificiteit, hoge transactiekosten en behoefte aan samenwerking',
+        'Alleen spot purchases',
+        'Alleen catalog purchases'
+      ],answerIndex:1,explain:'Alliance is logisch bij complexe, specifieke aankopen waar samenwerking waarde creëert.'},
+
+      // DPE (10)
+      {id:46,topic:'DPE',q:'In een lijn zijn capaciteiten: stap A 8/u, stap B 5/u, stap C 10/u. Wat is de bottleneck?',options:[
+        'A','B','C','Kan niet bepalen'
+      ],answerIndex:1,explain:'Bottleneck = laagste capaciteit = 5/u (stap B).'},
+      {id:47,topic:'DPE',q:'Als aankomst 6 jobs/uur is en bottleneck capaciteit 5 jobs/uur, wat is throughput (departure rate)?',options:[
+        '6','5','11','Niet te bepalen'
+      ],answerIndex:1,explain:'Throughput systeem = min(aankomst, bottleneck) = 5 jobs/uur.'},
+      {id:48,topic:'DPE',q:'Little’s Law: WIP=50 en TH=10/u. Wat is flow time?',options:[
+        '5 uur','0,2 uur','50 uur','10 uur'
+      ],answerIndex:0,explain:'Flow time = WIP/TH = 50/10 = 5 uur.'},
+      {id:49,topic:'DPE',q:'Verwachte doorlooptijd bij paden: 70% pad 9 min, 30% pad 19 min.',options:[
+        '9 min','19 min','12 min','28 min'
+      ],answerIndex:2,explain:'E[T]=0,7*9 + 0,3*19 = 6,3 + 5,7 = 12 min.'},
+      {id:50,topic:'DPE',q:'Bezettingsgraad (utilization) is het beste te beschrijven als:',options:[
+        'Output/doorlooptijd',
+        'Werkload/capaciteit of throughput/capaciteit (inzelfde units)',
+        'Voorraad/COGS',
+        'Cpk/σ'
+      ],answerIndex:1,explain:'Utilization = hoeveel van de capaciteit je gebruikt.'},
+      {id:51,topic:'DPE',q:'Een stap duurt 15 min/job met 2 parallelle medewerkers. Capaciteit is:',options:[
+        '4 jobs/uur','8 jobs/uur','2 jobs/uur','15 jobs/uur'
+      ],answerIndex:1,explain:'Per medewerker: 60/15=4/u. Parallel 2 → 8/u.'},
+      {id:52,topic:'DPE',q:'In een assemblage moet je wachten tot A én B klaar zijn. A duurt 41 min, B duurt 46 min, assemblage 19 min. Totale doorlooptijd?',options:[
+        '60 min','65 min','87 min','46 min'
+      ],answerIndex:1,explain:'Je wacht op max(41,46)=46; daarna assemblage 19 → 65 min.'},
+      {id:53,topic:'DPE',q:'Welke fout gebeurt vaak bij DPE?',options:[
+        'Capaciteiten berekenen in jobs/min en throughput in jobs/uur zonder conversie',
+        'Kansen wegen bij paden',
+        'Bottleneck als laagste capaciteit kiezen',
+        'Throughput als min(aankomst, bottleneck) nemen'
+      ],answerIndex:0,explain:'Units mixen is de grootste bron van fouten.'},
+      {id:54,topic:'DPE',q:'Als throughput 4 jobs/uur is en flow time 2 uur, dan is WIP:',options:[
+        '2','6','8','0,5'
+      ],answerIndex:2,explain:'WIP = TH × FT = 4 × 2 = 8.'},
+      {id:55,topic:'DPE',q:'Waarom is bottleneck management belangrijk?',options:[
+        'Omdat bottleneck nooit verandert',
+        'Omdat systeem-throughput beperkt wordt door de laagste capaciteit',
+        'Omdat het alleen kwaliteit beïnvloedt',
+        'Omdat voorraad geen rol speelt'
+      ],answerIndex:1,explain:'Bottleneck bepaalt max output; verbeter bottleneck → hele systeem kan meer.'},
+
+      // SPC (10)
+      {id:56,topic:'SPC',q:'Wat betekent “in control” bij control charts?',options:[
+        'Geen punten buiten limieten en geen duidelijke non-random patronen',
+        'Altijd binnen specificaties',
+        'Cpk > 2',
+        '0 defecten'
+      ],answerIndex:0,explain:'Control charts testen stabiliteit (assignable causes), niet direct specs.'},
+      {id:57,topic:'SPC',q:'Wanneer gebruik je een p-chart?',options:[
+        'Voor proportie defecte producten per steekproef (defect/goed)',
+        'Voor aantal defecten per product',
+        'Voor gemiddelde van continue metingen',
+        'Voor range van continue metingen'
+      ],answerIndex:0,explain:'p-chart = attribute data: proportion defective.'},
+      {id:58,topic:'SPC',q:'p̄ bij 10 samples van 50 en totaal 25 defect is:',options:[
+        '0,5','0,05','0,25','0,005'
+      ],answerIndex:1,explain:'p̄=25/(10*50)=25/500=0,05.'},
+      {id:59,topic:'SPC',q:'Wat is sp bij p̄=0,05 en n=50?',options:[
+        '√(0,05·0,95/50)','√(0,05/0,95/50)','0,05/50','√(50/0,05)'
+      ],answerIndex:0,explain:'sp=√(p̄(1−p̄)/n).'},
+      {id:60,topic:'SPC',q:'c-chart gebruik je voor:',options:[
+        'Aantal defecten per item',
+        'Proportie defecte items',
+        'Gemiddelden per sample',
+        'Cycle time berekeningen'
+      ],answerIndex:0,explain:'c-chart = count of defects per unit.'},
+      {id:61,topic:'SPC',q:'Capability Cpk wordt het best beschreven als:',options:[
+        'Een measure van stabiliteit (in control)',
+        'Een measure van hoe goed procesvariatie binnen specs past (incl. mean shift)',
+        'Een measure van voorraad',
+        'Een measure van transportkosten'
+      ],answerIndex:1,explain:'Cpk vergelijkt mean en sigma met LSL/USL.'},
+      {id:62,topic:'SPC',q:'Cpk = min((X̄−LSL)/(3σ), (USL−X̄)/(3σ)). Waarom nemen we de minimum?',options:[
+        'Omdat de slechtste kant (dichtst bij spec) de kans op defects bepaalt',
+        'Omdat gemiddelde altijd centraal is',
+        'Omdat 3σ altijd gelijk is',
+        'Omdat LSL nooit relevant is'
+      ],answerIndex:0,explain:'De kant waar je het dichtst op de spec zit is limiterend.'},
+      {id:63,topic:'SPC',q:'ZUSL wordt berekend als:',options:[
+        '(USL − X̄)/σ','(X̄ − USL)/σ','(USL − LSL)/σ','(X̄ − LSL)/σ'
+      ],answerIndex:0,explain:'ZUSL = (USL - mean)/sigma.'},
+      {id:64,topic:'SPC',q:'Wat is het verschil tussen control limits en specification limits?',options:[
+        'Geen verschil',
+        'Control limits gaan over processtabiliteit; specs over klant/ontwerp-eisen',
+        'Specs zijn altijd breder dan control limits',
+        'Control limits zijn altijd USL/LSL'
+      ],answerIndex:1,explain:'Control limits: statistische grenzen; specs: eisen van klant/ontwerp.'},
+      {id:65,topic:'SPC',q:'Als LCL bij p-chart negatief uitkomt, dan:',options:[
+        'Moet je hem negatief laten',
+        'Zet je LCL op 0',
+        'Zet je UCL op 0',
+        'Is p-chart niet geldig'
+      ],answerIndex:1,explain:'Proporties kunnen niet <0 → LCL=max(0, berekend).'}
+    ];
+
+    // ---------- QUIZ ENGINE ----------
+    const topicSel = document.getElementById('topicSel');
+    const countSel = document.getElementById('countSel');
+    const shuffleSel = document.getElementById('shuffleSel');
+    const timerSel = document.getElementById('timerSel');
+    const startBtn = document.getElementById('startBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const qHost = document.getElementById('qHost');
+    const review = document.getElementById('review');
+    const bar = document.getElementById('bar');
+    const metaText = document.getElementById('metaText');
+    const timerText = document.getElementById('timerText');
+
+    let quiz = null; // {items, idx, answers: Map(id->choice), startedAt}
+    let timerInt = null;
+
+    function shuffle(arr){
+      const a = arr.slice();
+      for(let i=a.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [a[i],a[j]]=[a[j],a[i]];
+      }
+      return a;
+    }
+
+    function formatTime(sec){
+      const m = Math.floor(sec/60);
+      const s = sec%60;
+      return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    }
+
+    function startTimer(){
+      if(timerSel.value==='OFF'){ timerText.style.display='none'; return; }
+      timerText.style.display='inline-flex';
+      const start = Date.now();
+      clearInterval(timerInt);
+      timerInt = setInterval(()=>{
+        const sec = Math.floor((Date.now()-start)/1000);
+        timerText.textContent = formatTime(sec);
+      }, 250);
+    }
+
+    function stopTimer(){
+      clearInterval(timerInt);
+      timerInt = null;
+    }
+
+    function buildQuiz(){
+      const topic = topicSel.value;
+      const n = parseInt(countSel.value,10);
+      let pool = QUESTIONS.slice();
+      if(topic !== 'ALL') pool = pool.filter(x=>x.topic===topic);
+      // Ensure we have enough questions
+      if(pool.length < n){
+        alert(`Niet genoeg vragen in dit onderwerp (${pool.length}). Kies minder of 'Alle onderwerpen'.`);
+        return null;
+      }
+      let items = pool;
+      if(shuffleSel.value==='YES') items = shuffle(items);
+      items = items.slice(0,n);
+      return {items, idx:0, answers:new Map(), startedAt: Date.now()};
+    }
+
+    function updateProgress(){
+      if(!quiz){ bar.style.width='0%'; metaText.textContent='Nog niet gestart.'; return; }
+      const done = quiz.answers.size;
+      const total = quiz.items.length;
+      const pct = Math.round((done/total)*100);
+      bar.style.width = pct+'%';
+      metaText.textContent = `Vraag ${quiz.idx+1}/${total} • Beantwoord: ${done}/${total} • Voortgang: ${pct}%`;
+    }
+
+    function renderQuestion(){
+      qHost.innerHTML = '';
+      review.classList.remove('show');
+      review.innerHTML = '';
+      if(!quiz){ updateProgress(); return; }
+
+      const item = quiz.items[quiz.idx];
+      const chosen = quiz.answers.get(item.id);
+
+      const wrap = document.createElement('div');
+      wrap.className = 'qCard';
+
+      const head = document.createElement('div');
+      head.className = 'qHead';
+
+      const left = document.createElement('div');
+      left.innerHTML = `
+        <div class="qTitle">${item.q}</div>
+        <div class="qSub">Kies het beste antwoord. (Tentamenstijl: 1 correct)</div>
+      `;
+
+      const topicBadge = document.createElement('div');
+      topicBadge.className = 'qTopic';
+      topicBadge.textContent = item.topic;
+
+      head.appendChild(left);
+      head.appendChild(topicBadge);
+      wrap.appendChild(head);
+
+      const options = document.createElement('div');
+      options.className = 'options';
+
+      item.options.forEach((opt, i)=>{
+        const lab = document.createElement('label');
+        lab.className = 'opt';
+        lab.innerHTML = `
+          <input type="radio" name="q_${item.id}" ${chosen===i?'checked':''}/>
+          <div><b>${String.fromCharCode(65+i)}.</b> ${opt}</div>
+        `;
+        lab.addEventListener('click', ()=>{
+          quiz.answers.set(item.id, i);
+          renderQuestion(); // rerender to update checked state
+          updateProgress();
+        });
+        options.appendChild(lab);
+      });
+      wrap.appendChild(options);
+
+      const explain = document.createElement('div');
+      explain.className = 'explain';
+      explain.id = 'explain';
+      explain.innerHTML = `<b>Uitleg:</b> ${item.explain}`;
+      wrap.appendChild(explain);
+
+      const actions = document.createElement('div');
+      actions.className = 'resultLine';
+
+      const prev = document.createElement('button');
+      prev.className = 'btn';
+      prev.textContent = '← Vorige';
+      prev.disabled = quiz.idx===0;
+      prev.addEventListener('click', ()=>{
+        quiz.idx = Math.max(0, quiz.idx-1);
+        renderQuestion(); updateProgress();
+      });
+
+      const next = document.createElement('button');
+      next.className = 'btn';
+      next.textContent = 'Volgende →';
+      next.disabled = quiz.idx===quiz.items.length-1;
+      next.addEventListener('click', ()=>{
+        quiz.idx = Math.min(quiz.items.length-1, quiz.idx+1);
+        renderQuestion(); updateProgress();
+      });
+
+      const check = document.createElement('button');
+      check.className = 'btn warn';
+      check.textContent = 'Check + uitleg';
+      check.addEventListener('click', ()=>{
+        const ex = wrap.querySelector('#explain');
+        ex.classList.toggle('show');
+      });
+
+      const finish = document.createElement('button');
+      finish.className = 'btn good';
+      finish.textContent = 'Afronden';
+      finish.addEventListener('click', finishQuiz);
+
+      actions.appendChild(prev);
+      actions.appendChild(next);
+      actions.appendChild(check);
+      actions.appendChild(finish);
+
+      wrap.appendChild(actions);
+
+      qHost.appendChild(wrap);
+    }
+
+    function finishQuiz(){
+      if(!quiz) return;
+      stopTimer();
+
+      const total = quiz.items.length;
+      let correct = 0;
+      const rows = [];
+      quiz.items.forEach(it=>{
+        const chosen = quiz.answers.get(it.id);
+        const isCorrect = chosen === it.answerIndex;
+        if(isCorrect) correct++;
+        rows.push({it, chosen, isCorrect});
+      });
+
+      const pct = Math.round((correct/total)*100);
+      const badgeClass = pct>=70 ? 'good' : 'bad';
+
+      review.innerHTML = `
+        <div class="qCard" style="margin-top:10px;">
+          <div class="qHead">
+            <div>
+              <div class="qTitle">Resultaat</div>
+              <div class="qSub">Je score + review met correcte antwoorden en uitleg.</div>
+            </div>
+            <div class="badge ${badgeClass}">${correct}/${total} (${pct}%)</div>
+          </div>
+          <div class="resultLine">
+            <span class="badge">Tip: herhaal vooral de vragen die fout gingen.</span>
+            <button class="btn primary" id="againBtn">Nieuwe quiz (zelfde instellingen)</button>
+            <button class="btn" id="showWrongBtn">Toon alleen fout</button>
+            <button class="btn" id="showAllBtn">Toon alles</button>
+          </div>
+          <div class="review show" id="revList"></div>
+        </div>
+      `;
+      review.classList.add('show');
+      qHost.innerHTML = '';
+
+      const revList = document.getElementById('revList');
+
+      function renderList(mode){
+        revList.innerHTML='';
+        rows.forEach((r, idx)=>{
+          if(mode==='WRONG' && r.isCorrect) return;
+          const it = r.it;
+          const chosen = r.chosen;
+          const chosenText = (chosen===undefined) ? '— (niet beantwoord)' : `${String.fromCharCode(65+chosen)}. ${it.options[chosen]}`;
+          const correctText = `${String.fromCharCode(65+it.answerIndex)}. ${it.options[it.answerIndex]}`;
+
+          const div = document.createElement('div');
+          div.className='revItem';
+          div.innerHTML = `
+            <div class="revQ">${idx+1}. ${it.q}</div>
+            <div class="revA">
+              <b>Jouw antwoord:</b> ${chosenText}<br/>
+              <b>Correct:</b> ${correctText}<br/>
+              <b>Uitleg:</b> ${it.explain}
+            </div>
+          `;
+          revList.appendChild(div);
+        });
+      }
+      renderList('ALL');
+
+      document.getElementById('againBtn').addEventListener('click', ()=>{
+        const nq = buildQuiz();
+        if(!nq) return;
+        quiz = nq;
+        startTimer();
+        updateProgress();
+        renderQuestion();
+        review.classList.remove('show');
+        review.innerHTML='';
+      });
+
+      document.getElementById('showWrongBtn').addEventListener('click', ()=>renderList('WRONG'));
+      document.getElementById('showAllBtn').addEventListener('click', ()=>renderList('ALL'));
+    }
+
+    function resetQuiz(){
+      stopTimer();
+      quiz = null;
+      qHost.innerHTML = '';
+      review.innerHTML = '';
+      review.classList.remove('show');
+      bar.style.width = '0%';
+      metaText.textContent = 'Nog niet gestart.';
+      timerText.style.display='none';
+      timerText.textContent='00:00';
+    }
+
+    startBtn.addEventListener('click', ()=>{
+      const nq = buildQuiz();
+      if(!nq) return;
+      quiz = nq;
+      startTimer();
+      updateProgress();
+      renderQuestion();
+    });
+
+    resetBtn.addEventListener('click', resetQuiz);
+  </script>
+</body>
+</html>
